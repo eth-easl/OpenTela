@@ -1,0 +1,24 @@
+{
+  "cli_version": "0.10.3",
+  "checkpoint_id": "01M6E6QF8VP2TPTQ0EE3FE7J09",
+  "strategy": "manual-commit",
+  "branch": "pr67-work",
+  "checkpoints_count": 3,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 53301,
+    "cache_read_tokens": 3739576,
+    "output_tokens": 29177,
+    "api_call_count": 27
+  }
+}
