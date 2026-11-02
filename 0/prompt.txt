@@ -119,3 +119,7 @@ review里还有哪些剩下的问题
 <task-notification>
 <summary>Commit security review found 3 issues: Use of Cryptographically Weak / Predictable Key Material (CWE-338, CWE-330) in src/entry/cmd/instance_link.go; Identity/Authorization Divergence via Unaudited Environment Toggle in src/entry/cmd/root.go; +1 more</summary>
 </task-notification>
+
+---
+
+好，加上，推到PR分支，同时也推一下auto-link-opt-in这个分支
