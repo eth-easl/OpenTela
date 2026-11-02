@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.10.3",
+  "checkpoint_id": "01M6EBC5KPEX6P7TNXR1VQPH1V",
+  "session_id": "01a19ca5-577f-732b-a1b7-68f71dbbf5f4",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-02T14:42:21.732089284Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "docs/package.json"
+  ],
+  "agent": "Pi",
+  "model": "glm-5.3",
+  "turn_id": "d772c24cb14b",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 51890,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2230848,
+    "output_tokens": 24657,
+    "api_call_count": 67
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-11-02T14:42:21.700138785Z",
+    "agent_lines": 9,
+    "agent_removed": 2,
+    "human_added": 1496,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 1505,
+    "total_lines_changed": 4284,
+    "agent_percentage": 0.2567693744164332,
+    "metric_version": 2
+  }
+}
