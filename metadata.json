@@ -3,7 +3,7 @@
   "checkpoint_id": "01M6E8Q1ECER7DRR2Q2HTF3CZD",
   "strategy": "manual-commit",
   "branch": "pr-68",
-  "checkpoints_count": 5,
+  "checkpoints_count": 7,
   "files_touched": [
     "src/entry/cmd/instance_link.go",
     "src/entry/cmd/instance_link_test.go",
@@ -16,13 +16,20 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 72,
-    "cache_creation_tokens": 51596,
-    "cache_read_tokens": 3389620,
-    "output_tokens": 25327,
-    "api_call_count": 31
+    "input_tokens": 84,
+    "cache_creation_tokens": 58884,
+    "cache_read_tokens": 4774799,
+    "output_tokens": 30153,
+    "api_call_count": 37
   }
 }
