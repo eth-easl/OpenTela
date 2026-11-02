@@ -134,3 +134,8 @@ Help me review this PR: https://github.com/eth-easl/OpenTela/pull/67
 
 另外发现一个已有的问题，这次没有修： p2p 转发出错时，接口返回状态码 200，只在响应体里写 "ERROR: ..."。调用方和健康检查会把转发失败当成成功。我最初的测试就是因为这个被骗过的。 
 把这个也修一下
+
+---
+
+head 经 libp2p circuit 直连 worker │ 失败   │ 失败
+为什么这个失败，是不是也需要修一下
