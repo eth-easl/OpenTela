@@ -95,3 +95,7 @@ Help me review this PR: https://github.com/eth-easl/OpenTela/pull/67
 ---
 
 预留仍然会遍历所有已连接的 peer，而且是串行的。 这个能改成并行的吗
+
+---
+
+好，可以的，顺便加一个通过docker模拟测试网格的方式验证我们的改动
