@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.10.3",
+  "checkpoint_id": "01M6EBTPDM768NFPA82VCPJJS7",
+  "session_id": "01a19ca5-577f-732b-a1b7-68f71dbbf5f4",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-02T14:50:17.762275195Z",
+  "branch": "fix/dependabot-security-updates",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/ci.yml",
+    "src/Makefile"
+  ],
+  "agent": "Pi",
+  "model": "glm-5.3",
+  "turn_id": "691bb4dcfae6",
+  "checkpoint_transcript_start": 164,
+  "transcript_lines_at_start": 164,
+  "compact_transcript_start": 75,
+  "token_usage": {
+    "input_tokens": 11039,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 840768,
+    "output_tokens": 5642,
+    "api_call_count": 14
+  },
+  "session_metrics": {
+    "turn_count": 1
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-11-02T14:50:17.713318173Z",
+    "agent_lines": 2,
+    "agent_removed": 2,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 2,
+    "total_lines_changed": 4,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
