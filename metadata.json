@@ -1,0 +1,29 @@
+{
+  "cli_version": "0.10.3",
+  "checkpoint_id": "01M6S03AHVPTYZZZ65K59W06WA",
+  "strategy": "manual-commit",
+  "branch": "pr-72",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "src/internal/protocol/registrar.go",
+    "src/internal/protocol/registrar_test.go",
+    "src/internal/protocol/service_health.go",
+    "src/internal/protocol/service_health_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 72,
+    "cache_creation_tokens": 140505,
+    "cache_read_tokens": 3093109,
+    "output_tokens": 52928,
+    "api_call_count": 29
+  }
+}
