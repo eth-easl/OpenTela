@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9RTYTCNZV4SKCJPKP079MCE",
+  "session_id": "01a2717e-88d3-712b-b3a4-c98c5893c25e",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-13T23:14:22.964419432Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "docs/content/docs/cloud/index.mdx",
+    "docs/content/docs/cloud/meta.json",
+    "docs/content/docs/cloud/stats.mdx"
+  ],
+  "agent": "Pi",
+  "model": "glm-5.4",
+  "turn_id": "3ecb1384e0b0",
+  "checkpoint_transcript_start": 132,
+  "transcript_lines_at_start": 132,
+  "compact_transcript_start": 65,
+  "token_usage": {
+    "input_tokens": 8383,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1387392,
+    "output_tokens": 1429,
+    "api_call_count": 12
+  },
+  "session_token_usage": {
+    "input_tokens": 110077,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5267968,
+    "output_tokens": 6680,
+    "api_call_count": 73
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 1,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

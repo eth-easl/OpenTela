@@ -1,0 +1,2 @@
+Based on the main content and purpose of the repository, can you write a very brief introduction at @docs/content/docs/index.mdx?
+(no wallet, billing, settlement stuff, just the very basic features)
