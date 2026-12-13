@@ -1,21 +1,34 @@
 ---
 title: Introduction
-description: Welcome to the OpenTela documentation.
+description: Decentralized peer-to-peer orchestration for distributed GPU and LLM serving.
 ---
 
-OpenTela is a decentralized distributed computing platform that orchestrates computing resources across a peer-to-peer network. It uses libp2p networking, CRDT-based state management, and gossip protocols.
+**OpenTela** is a decentralized distributed computing platform that unifies heterogeneous computing resources into a single peer-to-peer serving mesh. Built on libp2p, gossip protocols, and CRDT-based state management, it is designed primarily for distributed GPU orchestration and LLM serving across cloud VMs and HPC clusters (powering deployments such as the SwissAI Initiative).
 
-## Primary Use Case
+## Core Features
 
-Distributed GPU node orchestration for LLM serving, powering projects like the SwissAI Initiative.
+- **Decentralized mesh**: Peers discover each other and replicate a shared node table via libp2p PubSub, Kademlia DHT, and CRDTs—no central coordinator required.
+- **User-space HPC & cloud integration**: Runs entirely in user space without root privileges or kernel modifications, bridging batch schedulers (e.g., Slurm) and local serving engines (e.g., vLLM, SGLang) or any local HTTP service.
+- **Service & model-aware routing**: Head nodes forward HTTP requests over libp2p to workers matching the requested service and identity group (such as `model=...`), with load balancing and optional relays across isolated network segments.
+- **Fault tolerance for dynamic nodes**: Built for elastic and preemptible environments, detecting departed or unhealthy workers via heartbeats and transparently retrying requests against healthy peers.
+
+## Basic Architecture
+
+- **Head node**: Entry point that accepts client HTTP requests and routes them over libp2p to matching workers.
+- **Worker node**: Runs and registers local services (LLMs or general HTTP backends) and serves forwarded traffic.
+- **Relay node** *(optional)*: Bridges peers across restricted or isolated networks, such as between cloud VMs and HPC compute nodes.
 
 ## Getting Started
 
-- [Installation](/docs/tutorial/installation) — Download and install OpenTela
-- [Spin Up LLM Serving](/docs/tutorial/spinup) — Set up multi-LLM serving
-- [Request Routing](/docs/tutorial/routing) — Understand how requests are routed
-- [Wallet & Ownership](/docs/tutorial/owner) — Manage Solana wallets and node identity
-- [Billing & Settlement](/docs/tutorial/settlement) — Seller asks, buyer credit, and settlement through the API market
+- [Installation](/docs/tutorial/installation) — Download the `otela` binary or build from source
+- [Spin Up LLM Serving](/docs/tutorial/spinup) — Launch a head node and connect GPU workers
+- [Docker Serving](/docs/tutorial/docker-serving) — Run containerized serving engines as worker subprocesses
+- [Register a Service](/docs/tutorial/register-service) — Expose any local HTTP service on the mesh
+- [Request Routing](/docs/tutorial/routing) — Learn how identity groups, fallback tiers, and endpoints work
 - [Glossary](/docs/tutorial/glossary) — Key terms and concepts
-- [Public Cloud](/docs/cloud) — Deploy the api.opentela.ai gateway and control plane with Neon
-- [Network statistics](/docs/cloud/stats) — Live usage and performance of the public cloud
+
+## Other References
+
+- [How OpenTela exposes an Internet-isolated JUPITER model deployment](https://iffmd.fz-juelich.de/n7jsfANaTxGeK-cZ3oV1cw).
+- [teraflop-ai/model-serving](https://github.com/teraflop-ai/model-serving) provides minimal scripts of serving models on HPCs using OpenTela.
+- [How SwissAI Research Platform uses OpenTela](https://serving.swissai.svc.cscs.ch/articles/03-opentela). OpenTela acts as the decentralized orchestration layer, routing inference requests to distributed GPU nodes while managing state, metrics, and peer discovery to ensure resilient and scalable model serving.

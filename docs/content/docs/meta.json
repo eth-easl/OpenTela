@@ -4,9 +4,8 @@
     "index",
     "tutorial",
     "advanced",
-    "cloud",
-    "extensions",
     "blog",
+    "!extensions",
     "!proposals"
   ]
 }
