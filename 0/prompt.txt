@@ -1,0 +1,106 @@
+Help me read the @docs/content/docs/tutorial/trusted-regions.mdx, is it actually implemented in the codebase?
+
+---
+
+I got the following error in my docs cloudflare console:
+2026-12-13T22:49:02.352Z    Initializing build environment...
+2026-12-13T22:49:09.163Z    Success: Finished initializing build environment
+2026-12-13T22:49:09.810Z    Cloning repository...
+2026-12-13T22:49:11.711Z    Detected the following tools from environment: nodejs@22.23.1, npm@10.9.2
+2026-12-13T22:49:11.712Z    Installing nodejs 22.23.1
+2026-12-13T22:49:15.409Z    Installing project dependencies: npm clean-install --progress=false
+2026-12-13T22:49:17.389Z    npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-12-13T22:49:20.720Z    npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-13T22:49:40.232Z    
+2026-12-13T22:49:40.232Z    added 630 packages, and audited 631 packages in 25s
+2026-12-13T22:49:40.232Z    
+2026-12-13T22:49:40.232Z    209 packages are looking for funding
+2026-12-13T22:49:40.232Z      run `npm fund` for details
+2026-12-13T22:49:40.407Z    
+2026-12-13T22:49:40.408Z    10 vulnerabilities (6 moderate, 4 high)
+2026-12-13T22:49:40.408Z    
+2026-12-13T22:49:40.409Z    To address all issues, run:
+2026-12-13T22:49:40.409Z      npm audit fix
+2026-12-13T22:49:40.409Z    
+2026-12-13T22:49:40.409Z    Run `npm audit` for details.
+2026-12-13T22:49:40.680Z    Executing user build command: npm run build:cf
+2026-12-13T22:49:40.929Z    
+2026-12-13T22:49:40.930Z    > opentela-docs@1.0.0 build:cf
+2026-12-13T22:49:40.930Z    > opennextjs-cloudflare build && node scripts/strip-vercel-og.mjs
+2026-12-13T22:49:40.930Z    
+2026-12-13T22:49:42.604Z    
+2026-12-13T22:49:42.604Z    ┌─────────────────────────────┐
+2026-12-13T22:49:42.605Z    │ OpenNext — Cloudflare build │
+2026-12-13T22:49:42.605Z    └─────────────────────────────┘
+2026-12-13T22:49:42.605Z    
+2026-12-13T22:49:42.705Z    App directory: /opt/buildhome/repo/docs
+2026-12-13T22:49:42.705Z    Next.js version : 16.4.4
+2026-12-13T22:49:42.707Z    @opennextjs/cloudflare version: 1.20.15
+2026-12-13T22:49:42.707Z    @opennextjs/aws version: 4.1.14
+2026-12-13T22:49:42.711Z    WARN workerd compatibility_date: 2025-09-27, consider updating your wrangler config to a more recent date to benefit from the latest features and fixes.
+2026-12-13T22:49:42.711Z    
+2026-12-13T22:49:42.714Z    ┌─────────────────────────────────┐
+2026-12-13T22:49:42.714Z    │ OpenNext — Building Next.js app │
+2026-12-13T22:49:42.715Z    └─────────────────────────────────┘
+2026-12-13T22:49:42.715Z    
+2026-12-13T22:49:42.858Z    
+2026-12-13T22:49:42.859Z    > opentela-docs@1.0.0 build
+2026-12-13T22:49:42.859Z    > next build
+2026-12-13T22:49:42.859Z    
+2026-12-13T22:49:43.262Z    ▲ Next.js 16.4.4 (Turbopack)
+2026-12-13T22:49:43.314Z    ✓ Running next.config.mjs took 53ms
+2026-12-13T22:49:43.314Z    ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+2026-12-13T22:49:43.324Z    Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-13T22:49:43.324Z    This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-13T22:49:43.324Z    You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-13T22:49:43.324Z    https://nextjs.org/telemetry
+2026-12-13T22:49:43.325Z    
+2026-12-13T22:49:44.559Z    [MDX] generated files in 30.33831599999985ms
+2026-12-13T22:49:44.561Z    
+2026-12-13T22:49:44.641Z      Creating an optimized production build ...
+2026-12-13T22:50:00.900Z    ✓ Compiled successfully in 16.3s
+2026-12-13T22:50:00.911Z      Running TypeScript ...
+2026-12-13T22:50:07.256Z      Finished TypeScript in 6.3s ...
+2026-12-13T22:50:07.260Z      Collecting page data using 1 worker ...
+2026-12-13T22:50:07.978Z      Generating static pages using 1 worker (0/35) ...
+2026-12-13T22:50:08.415Z      Generating static pages using 1 worker (8/35) 
+2026-12-13T22:50:09.101Z      Generating static pages using 1 worker (17/35) 
+2026-12-13T22:50:09.481Z      Generating static pages using 1 worker (26/35) 
+2026-12-13T22:50:09.595Z    ✓ Generating static pages using 1 worker (35/35) in 1617ms
+2026-12-13T22:50:09.601Z      Finalizing page optimization ...
+2026-12-13T22:50:09.825Z    
+2026-12-13T22:50:09.827Z    Route (app)
+2026-12-13T22:50:09.827Z    ┌ ○ /
+2026-12-13T22:50:09.827Z    ├ ○ /_not-found
+2026-12-13T22:50:09.827Z    ├ ƒ /api/search
+2026-12-13T22:50:09.827Z    ├   /docs/[[...slug]]
+2026-12-13T22:50:09.827Z    │ ├ ● /docs
+2026-12-13T22:50:09.828Z    │ ├ ● /docs/advanced/bandwidth-overhead
+2026-12-13T22:50:09.828Z    │ ├ ● /docs/advanced/benchmark
+2026-12-13T22:50:09.828Z    │ └ ● [+27 more paths]
+2026-12-13T22:50:09.828Z    └ ○ /observatory
+2026-12-13T22:50:09.828Z    
+2026-12-13T22:50:09.828Z    
+2026-12-13T22:50:09.828Z    ○  (Static)   prerendered as static content
+2026-12-13T22:50:09.828Z    ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+2026-12-13T22:50:09.828Z    ƒ  (Dynamic)  server-rendered on demand
+2026-12-13T22:50:09.828Z    
+2026-12-13T22:50:09.943Z    
+2026-12-13T22:50:09.943Z    ┌──────────────────────────────┐
+2026-12-13T22:50:09.943Z    │ OpenNext — Generating bundle │
+2026-12-13T22:50:09.943Z    └──────────────────────────────┘
+2026-12-13T22:50:09.943Z    
+2026-12-13T22:50:09.978Z    Bundling middleware function...
+2026-12-13T22:50:10.013Z    Bundling static assets...
+2026-12-13T22:50:10.021Z    Bundling cache assets...
+2026-12-13T22:50:10.216Z    Building server function: default...
+2026-12-13T22:50:17.298Z    Applying code patches: 6.881s
+2026-12-13T22:50:17.547Z    # copyPackageTemplateFiles
+2026-12-13T22:50:17.549Z    ⚙️ Bundling the OpenNext server...
+2026-12-13T22:50:17.549Z    
+2026-12-13T22:50:20.496Z    Worker saved in `.open-next/worker.js` 🚀
+2026-12-13T22:50:20.497Z    
+2026-12-13T22:50:20.497Z    OpenNext build complete.
+2026-12-13T22:50:20.665Z    strip-vercel-og: target import not found in handler.mjs.
+2026-12-13T22:50:20.665Z    OpenNext may have changed; verify and update this script.
+2026-12-13T22:50:20.681Z    Failed: error occurred while running build command
