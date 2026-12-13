@@ -1,0 +1,59 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9RSF80276JD4ETKWAFCMTJW",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CLAUDE.md",
+    "deploy/scion/README.md",
+    "docs/app/(home)/page.tsx",
+    "docs/lib/layout.shared.tsx",
+    "docs/next-env.d.ts",
+    "src/cmd/scionbench/main.go",
+    "src/entry/cmd/root.go",
+    "src/go.mod",
+    "src/go.sum",
+    "src/internal/protocol/host.go",
+    "src/internal/scion/bench_test.go",
+    "src/internal/scion/conn.go",
+    "src/internal/scion/dos_test.go",
+    "src/internal/scion/listener.go",
+    "src/internal/scion/multiaddr.go",
+    "src/internal/scion/path.go",
+    "src/internal/scion/scmp.go",
+    "src/internal/scion/stream.go",
+    "src/internal/scion/transport.go",
+    "src/internal/scion/transport_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 44025,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1191872,
+    "output_tokens": 1787,
+    "api_call_count": 32
+  },
+  "redaction": {
+    "replacements": 1,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
