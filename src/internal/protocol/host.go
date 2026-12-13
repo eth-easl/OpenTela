@@ -39,11 +39,14 @@ import (
 	"github.com/libp2p/go-libp2p/core/network"
 	"github.com/libp2p/go-libp2p/core/peer"
 	"github.com/libp2p/go-libp2p/core/routing"
+	tpt "github.com/libp2p/go-libp2p/core/transport"
 	rcmgr "github.com/libp2p/go-libp2p/p2p/host/resource-manager"
 	"github.com/libp2p/go-libp2p/p2p/security/noise"
 	libp2ptls "github.com/libp2p/go-libp2p/p2p/security/tls"
 	"github.com/multiformats/go-multiaddr"
 	"github.com/spf13/viper"
+
+	sciontpt "opentela/internal/scion"
 )
 
 var P2PNode *host.Host
@@ -214,6 +217,17 @@ func newHost(ctx context.Context, seed int64, ds datastore.Batching) (host.Host,
 			ddht, err = newDHT(ctx, h, ds)
 			return ddht, err
 		}),
+	}
+
+	// Opt-in native SCION transport: QUIC over SCION paths via the local
+	// sciond, announced as /scion/<isd-as>/ip4/<ip>/udp/<port>/scion-quic.
+	// Disabled unless scion.enabled=true.
+	if viper.GetBool("scion.enabled") {
+		scionOpts, err := newScionTransportOptions(priv)
+		if err != nil {
+			return nil, fmt.Errorf("scion transport: %w", err)
+		}
+		opts = append(opts, scionOpts...)
 	}
 
 	if publicAddr := strings.TrimSpace(viper.GetString("public-addr")); publicAddr != "" {
@@ -1057,4 +1071,37 @@ func GetResourceManagerStats() {
 	} else {
 		common.Logger.Debug("No Resource Manager configured")
 	}
+}
+
+// newScionTransportOptions builds libp2p options for the opt-in native
+// SCION transport (QUIC over SCION). The transport is constructed eagerly so
+// that a missing sciond or a bad ISD-AS fails node startup instead of
+// surfacing as an unexplained dial failure later.
+func newScionTransportOptions(priv crypto.PrivKey) ([]libp2p.Option, error) {
+	cfg := sciontpt.Config{
+		DaemonAddress: viper.GetString("scion.daemon"),
+		LocalIA:       viper.GetString("scion.ia"),
+		BindIP:        viper.GetString("scion.bind_ip"),
+		ListenPort:    uint16(viper.GetInt("scion.port")),
+		PathCacheTTL:  viper.GetDuration("scion.path_cache_ttl"),
+	}
+	if d := viper.GetDuration("scion.topology_refresh"); d > 0 {
+		cfg.TopologyRefresh = d
+	}
+	tr, err := sciontpt.NewTransport(cfg, priv, nil, nil)
+	if err != nil {
+		return nil, err
+	}
+	listenMA, err := tr.ListenMultiaddr()
+	if err != nil {
+		tr.Close()
+		return nil, err
+	}
+	common.Logger.Infof("SCION transport enabled, listening on %s", listenMA)
+	// libp2p.Transport takes a constructor; wrap the prebuilt instance.
+	// libp2p closes transports implementing io.Closer on host shutdown.
+	return []libp2p.Option{
+		libp2p.Transport(func() tpt.Transport { return tr }),
+		libp2p.ListenAddrStrings(listenMA.String()),
+	}, nil
 }

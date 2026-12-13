@@ -151,6 +151,17 @@ func initConfig(cmd *cobra.Command) error {
 	viper.SetDefault("analytics.max_latency_samples", 512)
 
 	viper.SetDefault("role", "worker")
+
+	// Native SCION transport (QUIC over SCION via sciond). Opt-in; every
+	// node needs a reachable SCION daemon and to live inside a SCION ISD-AS.
+	// See deploy/scion/README.md for the Euler<->local testbed setup.
+	viper.SetDefault("scion.enabled", false)
+	viper.SetDefault("scion.daemon", "127.0.0.1:30255")
+	viper.SetDefault("scion.ia", "")
+	viper.SetDefault("scion.bind_ip", "")
+	viper.SetDefault("scion.port", 0)
+	viper.SetDefault("scion.path_cache_ttl", "30s")
+	viper.SetDefault("scion.topology_refresh", "5m")
 	viper.SetDefault("security.require_signed_binary", true)
 	// Trust anchors for build attestation. Defaults to the upstream release
 	// key; operators signing their own builds append or replace it here

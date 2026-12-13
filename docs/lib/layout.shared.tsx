@@ -24,15 +24,15 @@ export function baseOptions(showBlogLink = true): BaseLayoutProps {
         text: 'Docs',
         url: '/docs',
       },
-      {
-        text: 'Observatory',
-        url: '/observatory',
-      },
-      {
-        text: 'Account',
-        url: 'https://cloud.opentela.ai/account',
-        external: true,
-      },
+      // {
+      //   text: 'Observatory',
+      //   url: '/observatory',
+      // },
+      // {
+      //   text: 'Account',
+      //   url: 'https://cloud.opentela.ai/account',
+      //   external: true,
+      // },
       ...(showBlogLink
         ? [
             {
