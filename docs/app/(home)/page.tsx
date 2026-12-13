@@ -202,7 +202,7 @@ export default function HomePage() {
       </section>
 
       {/* Live network stats — hidden when the analytics backend is down */}
-      <LiveNetworkStats />
+      {/* <LiveNetworkStats /> */}
 
       {/* Features */}
       <section className="mx-auto w-full max-w-6xl px-6 py-16">
