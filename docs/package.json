@@ -6,7 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
-    "build:cf": "opennextjs-cloudflare build && node scripts/strip-vercel-og.mjs",
+    "build:cf": "opennextjs-cloudflare build",
     "preview": "npm run build:cf && opennextjs-cloudflare preview",
     "deploy": "npm run build:cf && opennextjs-cloudflare deploy",
     "upload": "npm run build:cf && opennextjs-cloudflare upload",
