@@ -171,9 +171,12 @@ func GetCRDTStore() (*crdt.Datastore, context.CancelFunc) {
 			// When a new peer is added to the table it is marked as disconnected by default.
 			// Doing so allows to intercept ghost peers by the verification procedure.
 
-			// Do not update itself
+			// Do not update itself, but answer a record from an earlier
+			// run of this node that has overtaken the current one (see
+			// self_record.go).
 			host, _ := GetP2PNode(nil)
 			if strings.Trim(k.String(), "/") == host.ID().String() {
+				onOwnRecordMerged(v)
 				return
 			}
 			p, err := GetPeerFromTable(strings.Trim(k.String(), "/"))

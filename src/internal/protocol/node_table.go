@@ -221,6 +221,13 @@ type Peer struct {
 	// names so the control plane can fail mixed-service activation closed when a
 	// name is ambiguous on the worker.
 	ServiceNameCounts map[string]int `json:"service_name_counts,omitempty"`
+	// Incarnation is chosen at random each time the node starts and is
+	// stamped on every record it publishes about itself. It lets a node tell
+	// a record left over from one of its earlier runs, which it answers by
+	// re-announcing (see self_record.go), from a record about its current run
+	// written by another node, such as an eviction, which liveness owns.
+	// Empty for records from older versions and for remote registrations.
+	Incarnation string `json:"incarnation,omitempty"`
 }
 
 // deployKeyIdentity derives the Owner pubkey and identity attestation for a
@@ -807,6 +814,7 @@ func applyLocalRuntimeMetadata(peer *Peer) {
 	}
 	peer.RuntimeCapabilities = runtimeCapabilities()
 	peer.ServiceNameCounts = serviceNameCounts(peer.Service)
+	peer.Incarnation = selfIncarnation
 }
 
 // isKnownHeadPeer reports whether id names a peer we already know carries the
